@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tareas escolares</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Tareas escolares</h1>
+    <p class="summary" id="summary" aria-live="polite">Cargando…</p>
+
+    <form id="new-task">
+      <input id="title" name="title" type="text" maxlength="120" placeholder="¿Qué tarea tienes?" required aria-label="Título de la tarea">
+      <select id="subject" name="subject" aria-label="Materia"></select>
+      <button type="submit">Agregar</button>
+    </form>
+    <p class="error" id="error" role="alert"></p>
+
+    <ul id="tasks"></ul>
+    <p class="empty" id="empty" hidden>No hay tareas. ¡Agrega la primera!</p>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
