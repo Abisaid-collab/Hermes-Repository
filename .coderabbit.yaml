@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Configuración de CodeRabbit para el repositorio del proyecto (fase 10). Copiar como .coderabbit.yaml en la
+# raíz. Hermes NO puede modificarlo (ruta protegida en domain/scope.ts).
+# Claves según el esquema V2 oficial (docs.coderabbit.ai/reference/configuration).
+
+# Inglés para que las etiquetas de severidad (🔴 Critical, 🟠 Major…) que lee Hermes sean estables.
+language: en-US
+
+reviews:
+  profile: assertive
+  high_level_summary: true
+  # Sin aprobaciones automáticas (reviews.auto_approvals.enabled: false por defecto): decide Hermes con sus
+  # reglas y el merge es humano.
+  auto_review:
+    enabled: true
+    # Los PR de Hermes son borradores. Hermes pide la revisión de cada commit con "@coderabbitai full review"
+    # (en repos públicos con menos de 10 estrellas, CodeRabbit solo revisa a petición).
+    drafts: false
+  path_filters:
+    - "!**/package-lock.json"
+    - "!**/*.min.js"
+  path_instructions:
+    - path: "**/*.ts"
+      instructions: |
+        Revisa como un ingeniero senior. Señala SOLO problemas reales, con su severidad:
+        - Errores: lógica incorrecta, casos límite, excepciones sin manejar, promesas sin await.
+        - Seguridad: validación de entrada en la API, inyección, datos sensibles en logs o respuestas.
+        - Arquitectura: respeta la separación entre rutas, lógica y datos que ya tiene el proyecto.
+        - Rendimiento: trabajo repetido en bucles, lecturas innecesarias.
+        - Compatibilidad: no rompas la API pública ni el formato de los datos guardados.
+        - Pruebas: todo comportamiento nuevo o corregido necesita una prueba en tests/.
+        No pidas cambios de estilo que el typecheck o las pruebas ya cubren.
+    - path: "tests/**"
+      instructions: |
+        Comprueba que las pruebas verifican el comportamiento (no solo que el código corre) y que no se
+        debilitaron aserciones existentes.
+    - path: "public/**"
+      instructions: |
+        Revisa accesibilidad básica (etiquetas, contraste, foco) y que no se inserte HTML sin escapar.
+
+chat:
+  auto_reply: false
