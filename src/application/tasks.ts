@@ -35,4 +35,8 @@ export class TaskService {
   remove(id: number): Result<null> {
     return this.store.remove(id) ? { ok: true, value: null } : { ok: false, status: 404, error: 'Tarea no encontrada' };
   }
+
+  removeDone(): Result<{ deleted: number }> {
+    return { ok: true, value: { deleted: this.store.removeDone() } };
+  }
 }

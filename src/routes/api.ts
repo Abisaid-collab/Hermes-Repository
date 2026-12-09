@@ -29,6 +29,11 @@ export function createApi(service: TaskService): Hono {
     return reply(c, service.update(id, await readJson(c.req.raw)));
   });
 
+  app.delete('/api/tasks/done', (c) => {
+    const r = service.removeDone();
+    return r.ok ? c.body(null, 204) : c.json({ error: r.error }, r.status);
+  });
+
   app.delete('/api/tasks/:id', (c) => {
     const id = parseId(c.req.param('id'));
     if (id === undefined) return c.json({ error: 'ID inválido' }, 400);

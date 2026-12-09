@@ -31,6 +31,21 @@ describe('API de tareas', () => {
     expect((await a.request('/api/tasks/1', { method: 'DELETE' })).status).toBe(404);
   });
 
+  it('DELETE /api/tasks/done elimina solo las hechas y responde 204 sin hechas', async () => {
+    const a = app();
+    for (const title of ['A', 'B', 'C']) await post(a, { title });
+    await a.request('/api/tasks/1', { method: 'PATCH', headers: json, body: JSON.stringify({ done: true }) });
+    await a.request('/api/tasks/3', { method: 'PATCH', headers: json, body: JSON.stringify({ done: true }) });
+
+    expect((await a.request('/api/tasks/done', { method: 'DELETE' })).status).toBe(204);
+
+    const listed = (await (await a.request('/api/tasks')).json()) as Listing;
+    expect(listed.tasks.map((t) => t.title)).toEqual(['B']);
+    expect(listed.summary).toEqual({ total: 1, done: 0, pending: 1 });
+
+    expect((await a.request('/api/tasks/done', { method: 'DELETE' })).status).toBe(204);
+  });
+
   it('lista las pendientes primero y las más nuevas arriba', async () => {
     const a = app();
     for (const title of ['A', 'B', 'C']) await post(a, { title });

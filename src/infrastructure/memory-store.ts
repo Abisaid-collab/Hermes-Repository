@@ -7,6 +7,7 @@ export interface TaskStore {
   create(input: NewTask, now: Date): Task;
   update(id: number, patch: TaskPatch): Task | undefined;
   remove(id: number): boolean;
+  removeDone(): number;
 }
 
 export class MemoryTaskStore implements TaskStore {
@@ -43,5 +44,13 @@ export class MemoryTaskStore implements TaskStore {
 
   remove(id: number): boolean {
     return this.tasks.delete(id);
+  }
+
+  removeDone(): number {
+    let deleted = 0;
+    for (const task of [...this.tasks.values()]) {
+      if (task.done && this.tasks.delete(task.id)) deleted += 1;
+    }
+    return deleted;
   }
 }
