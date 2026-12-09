@@ -2,6 +2,7 @@
 const $ = (id) => document.getElementById(id);
 const form = $('new-task');
 const list = $('tasks');
+let doneCount = 0;
 
 async function api(path, options = {}) {
   const res = await fetch(path, { headers: { 'content-type': 'application/json' }, ...options });
@@ -46,6 +47,7 @@ function renderTask(task) {
 async function refresh() {
   const { tasks, summary } = await api('/api/tasks');
   list.replaceChildren(...tasks.map(renderTask));
+  doneCount = summary.done;
   $('empty').hidden = tasks.length > 0;
   $('summary').textContent = `${summary.pending} pendientes · ${summary.done} hechas · ${summary.total} en total`;
 }
@@ -68,6 +70,20 @@ form.addEventListener('submit', (event) => {
     form.reset();
   });
 });
+
+const clearDone = document.createElement('button');
+clearDone.type = 'button';
+clearDone.id = 'clear-done';
+clearDone.textContent = 'Borrar completadas';
+clearDone.addEventListener('click', () => {
+  if (doneCount === 0) {
+    showError('No hay tareas completadas para borrar');
+    return;
+  }
+  if (!confirm('¿Borrar todas las tareas completadas?')) return;
+  run(() => api('/api/tasks/done', { method: 'DELETE' }));
+});
+form.after(clearDone);
 
 async function init() {
   const subjects = await api('/api/subjects');
