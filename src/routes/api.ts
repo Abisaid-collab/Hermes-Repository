@@ -18,6 +18,7 @@ export function createApi(service: TaskService): Hono {
     r.ok ? c.json(r.value, okStatus) : c.json({ error: r.error }, r.status);
 
   app.get('/health', (c) => c.json({ ok: true }));
+  app.get('/api/profile', (c) => c.json({ error: 'No hay perfil para mostrar' }, 404));
   app.get('/api/subjects', (c) => c.json(SUBJECTS));
   app.get('/api/tasks', (c) => c.json(service.list()));
 

@@ -15,6 +15,12 @@ describe('API de tareas', () => {
     expect(await (await app().request('/health')).json()).toEqual({ ok: true });
   });
 
+  it('GET /api/profile responde 404 sin perfil ni datos personales', async () => {
+    const res = await app().request('/api/profile');
+    expect(res.status).toBe(404);
+    expect(await res.json()).toEqual({ error: 'No hay perfil para mostrar' });
+  });
+
   it('crea, lista, marca como hecha y elimina una tarea', async () => {
     const a = app();
     const created = await post(a, { title: 'Ensayo de historia', subject: 'Historia' });
