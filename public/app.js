@@ -85,6 +85,22 @@ clearDone.addEventListener('click', () => {
 });
 form.after(clearDone);
 
+$('view-profile').addEventListener('click', async () => {
+  try {
+    await api('/api/profile');
+    $('profile-message').textContent = 'No hay perfil para mostrar';
+  } catch (err) {
+    // El endpoint responde 404 sin datos personales; se muestra el mensaje específico.
+    if (err.message === 'No hay perfil para mostrar') {
+      $('profile-message').textContent = err.message;
+    } else {
+      showError(err.message);
+      return;
+    }
+  }
+  $('profile-message').hidden = false;
+});
+
 async function init() {
   const subjects = await api('/api/subjects');
   $('subject').replaceChildren(...subjects.map((s) => new Option(s, s)));
