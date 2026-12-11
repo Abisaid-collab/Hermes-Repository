@@ -16,6 +16,16 @@
       <select id="subject" name="subject" aria-label="Materia"></select>
       <button type="submit">Agregar</button>
     </form>
+
+    <button id="hola-btn" class="hola-btn" type="button">Hola</button>
+
+    <div id="hola-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="hola-modal-title" hidden>
+      <div class="modal-content">
+        <h2 id="hola-modal-title">¡Hola! ¿Cómo estás?</h2>
+        <button id="hola-modal-close" type="button" class="close" aria-label="Cerrar">×</button>
+      </div>
+    </div>
+
     <p class="error" id="error" role="alert"></p>
 
     <ul id="tasks"></ul>
