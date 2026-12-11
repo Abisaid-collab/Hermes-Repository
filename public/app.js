@@ -85,6 +85,36 @@ clearDone.addEventListener('click', () => {
 });
 form.after(clearDone);
 
+const holaBtn = $('hola-btn');
+const holaModal = $('hola-modal');
+const holaClose = $('hola-modal-close');
+
+function openHolaModal() {
+  if (holaModal) {
+    holaModal.hidden = false;
+    if (holaClose) holaClose.focus();
+  }
+}
+function closeHolaModal() {
+  if (holaModal) {
+    holaModal.hidden = true;
+    if (holaBtn) holaBtn.focus();
+  }
+}
+if (holaBtn) holaBtn.addEventListener('click', openHolaModal);
+if (holaClose) holaClose.addEventListener('click', closeHolaModal);
+if (holaModal) {
+  holaModal.addEventListener('click', (event) => {
+    if (event.target === holaModal) closeHolaModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !holaModal.hidden) closeHolaModal();
+  });
+}
+holaModal?.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeHolaModal();
+});
+
 async function init() {
   const subjects = await api('/api/subjects');
   $('subject').replaceChildren(...subjects.map((s) => new Option(s, s)));
